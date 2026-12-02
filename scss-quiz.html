@@ -621,6 +621,11 @@ const QUESTIONS = [
 {g:"Grundlagen",t:"Kommentare",d:1,q:"Welcher Kommentar steht hinterher auch in der CSS-Datei?",o:["<code>/* Hinweis */</code>", "<code>// Hinweis</code>", "<code>&lt;!-- Hinweis --&gt;</code>", "<code># Hinweis</code>"],a:0,tipp:"Nimm den, den CSS selbst auch kennt.",e:"CSS kennt nur <code>/* … */</code>. Diesen Kommentar übernimmt SCSS unverändert."},
 {g:"Grundlagen",t:"Kommentare",d:2,q:"Welcher der beiden Kommentare steht nachher im CSS?",code:"// Farben\n/* Buttons */\n.btn { color: red; }",o:["<code>/* Buttons */</code>", "<code>// Farben</code>", "Beide", "Keiner"],a:0,tipp:"Einer der beiden ist auch in CSS erlaubt.",e:"<code>// Farben</code> verschwindet beim Übersetzen, <code>/* Buttons */</code> bleibt stehen."},
 {g:"Grundlagen",t:"Kommentare",d:3,q:"Welcher Kommentar bleibt sogar in der gepackten CSS-Datei stehen?",o:["<code>/*! Lizenz */</code>", "<code>/* Lizenz */</code>", "<code>// Lizenz</code>", "<code>/** Lizenz */</code>"],a:0,tipp:"Ein Satzzeichen direkt nach dem Stern macht ihn unantastbar.",e:"Mit <code>/*!</code> bleibt zum Beispiel ein Lizenzhinweis auch im komprimierten CSS erhalten."},
+/* ---------- Wann nimmst du was? ---------- */
+{g:"Grundlagen",t:"Wann nimmst du was?",d:1,q:"Dieselbe Farbe steht dreimal da. Womit schreibst du sie nur noch einmal?",code:".btn   { color: #c00; }\n.link  { color: #c00; }\n.aktiv { color: #c00; }",o:["Mit einer Variablen", "Mit einem Platzhalter", "Mit einer Verschachtelung", "Mit einem Partial"],a:0,tipp:"Gesucht ist etwas, das einen einzelnen Wert speichert.",e:"Du legst <code>$rot: #c00;</code> an und schreibst überall <code>$rot</code>. Dann änderst du die Farbe an einer einzigen Stelle."},
+{g:"Grundlagen",t:"Wann nimmst du was?",d:1,q:"Der Name .karte steht dreimal am Anfang. Womit sparst du ihn dir?",code:".karte { padding: 16px; }\n.karte .titel { font-weight: bold; }\n.karte .text { color: #555; }",o:["Mit Verschachtelung", "Mit einer Variablen", "Mit @extend", "Mit einem Partial"],a:0,tipp:"Gesucht ist etwas, das Regeln ineinander schreibt.",e:"Du schreibst die beiden inneren Regeln in <code>.karte { … }</code> hinein. Den Namen tippst du dann nur noch einmal."},
+{g:"Grundlagen",t:"Wann nimmst du was?",d:2,q:"Zwei Regeln haben genau denselben Inhalt. Womit schreibst du den Inhalt nur einmal?",code:".hinweis { border: 1px solid #ccc; padding: 10px; }\n.warnung { border: 1px solid #ccc; padding: 10px; }",o:["Mit einem Mixin oder mit @extend", "Nur mit einer Variablen", "Nur mit Verschachtelung", "Gar nicht, das muss doppelt stehen"],a:0,tipp:"Gesucht ist etwas, das einen ganzen Block weitergibt, nicht nur einen Wert.",e:"Ein <code>@mixin</code> oder ein Platzhalter mit <code>@extend</code> gibt einen kompletten Block weiter."},
+{g:"Grundlagen",t:"Wann nimmst du was?",d:3,q:"Deine style.scss ist 800 Zeilen lang. Womit teilst du sie auf?",o:["In Partials, die mit @use geladen werden", "In mehrere CSS-Dateien im HTML", "In mehrere Mixins", "In mehrere Variablen"],a:0,tipp:"Gesucht ist etwas, das am Ende trotzdem eine einzige CSS-Datei ergibt.",e:"Du legst Dateien wie <code>_buttons.scss</code> an und lädst sie in der <code>style.scss</code>. Der Browser bekommt weiterhin nur eine CSS-Datei."},
 /* ---------- Variablen anlegen ---------- */
 {g:"Variablen",t:"Variablen anlegen",d:1,typ:"luecke",q:"Trage das Zeichen ein, mit dem jeder Variablenname beginnt.",code:"▁▁▁hauptfarbe: #333;",loesung:["$"],tipp:"Dasselbe Zeichen liegt auf der Taste mit der Vier.",e:"Variablen beginnen in SCSS immer mit <code>$</code>."},
 {g:"Variablen",t:"Variablen anlegen",d:1,q:"Welche Zeile legt eine Variable richtig an?",o:["<code>$abstand: 16px;</code>", "<code>abstand: 16px;</code>", "<code>$abstand = 16px;</code>", "<code>var abstand: 16px;</code>"],a:0,tipp:"Geschrieben wird wie eine CSS-Eigenschaft, nur mit einem Zeichen davor.",e:"Name mit <code>$</code>, dann Doppelpunkt, dann der Wert und ein Semikolon."},
@@ -636,6 +641,11 @@ const QUESTIONS = [
 {g:"Variablen",t:"Gültigkeit von Variablen",d:1,q:"Welche Farbe bekommt der Absatz p?",code:"$farbe: red;\n\nh1 {\n  $farbe: green;\n}\n\np {\n  color: $farbe;\n}",o:["Rot", "Grün", "Schwarz", "Gar keine"],a:0,tipp:"Was in den Klammern der h1 steht, bleibt auch dort.",e:"Eine Variable aus einem Block gilt nur in diesem Block. Außerhalb zählt weiter der Wert von ganz oben."},
 {g:"Variablen",t:"Gültigkeit von Variablen",d:2,typ:"luecke",q:"Trage die Markierung ein, die diesen Wert überall gelten lässt.",code:"$farbe: red;\n\nh1 {\n  $farbe: green ▁▁▁;\n}",loesung:["!global"],tipp:"Ein Ausrufezeichen und ein englisches Wort mit sechs Buchstaben.",e:"Mit <code>!global</code> überschreibt die Zuweisung die Variable auch außerhalb des Blocks."},
 {g:"Variablen",t:"Gültigkeit von Variablen",d:3,q:"Wo legst du Variablen an, die in der ganzen Datei gelten sollen?",o:["Ganz oben, außerhalb jeder Regel", "In der ersten Regel der Datei", "Ganz unten in der Datei", "In jedem Block noch einmal"],a:0,tipp:"Sie sollen in keinen geschweiften Klammern stehen.",e:"Globale Variablen schreibst du außerhalb aller Regeln, oft in eine eigene Datei wie <code>_variablen.scss</code>."},
+/* ---------- Eine Farbe zentral ändern ---------- */
+{g:"Variablen",t:"Eine Farbe zentral ändern",d:1,typ:"luecke",q:"Trage den Variablennamen samt Zeichen ein, der unten schon benutzt wird.",code:"▁▁▁: #c00;\n\n.btn  { background: $marke; }\n.link { color: $marke; }",loesung:["$marke"],tipp:"Er steht zweimal weiter unten im Beispiel.",e:"Oben legst du die Variable an, unten benutzt du sie – beide Male mit <code>$</code> geschrieben."},
+{g:"Variablen",t:"Eine Farbe zentral ändern",d:1,q:"Wie viele Stellen änderst du, wenn die Markenfarbe blau werden soll?",code:"$marke: #c00;\n\n.btn  { background: $marke; }\n.link { color: $marke; }\n.rand { border-color: $marke; }",o:["Eine", "Drei", "Vier", "Keine"],a:0,tipp:"Zähle, an wie vielen Stellen die Farbe wirklich ausgeschrieben steht.",e:"Du änderst nur die erste Zeile. Alle drei Regeln übernehmen den neuen Wert von allein."},
+{g:"Variablen",t:"Eine Farbe zentral ändern",d:2,typ:"luecke",q:"Trage die Variable ein, die beim Überfahren die dunklere Farbe setzt.",code:"$marke: #c00;\n$dunkel: #800;\n\n.btn {\n  background: $marke;\n}\n.btn:hover {\n  background: ▁▁▁;\n}",loesung:["$dunkel"],tipp:"Sie steht in der zweiten Zeile.",e:"Für Hover-Zustände legst du am besten eine eigene Variable an."},
+{g:"Variablen",t:"Eine Farbe zentral ändern",d:3,q:"Was passiert, wenn die Variable erst unter der Regel angelegt wird?",code:".btn {\n  background: $marke;\n}\n\n$marke: #c00;",o:["Der Übersetzer bricht mit einem Fehler ab", "Die Regel bleibt einfach leer", "Es funktioniert trotzdem", "Die Farbe wird schwarz"],a:0,tipp:"Der Übersetzer liest die Datei von oben nach unten.",e:"Eine Variable muss angelegt sein, bevor sie benutzt wird. Deshalb stehen Variablen ganz oben oder in einer eigenen Datei."},
 /* ---------- Selektoren verschachteln ---------- */
 {g:"Verschachteln",t:"Selektoren verschachteln",d:1,q:"Welcher CSS-Selektor entsteht aus dieser Verschachtelung?",code:"nav {\n  ul {\n    margin: 0;\n  }\n}",o:["<code>nav ul</code>", "<code>nav, ul</code>", "<code>nav &gt; ul</code>", "<code>ul nav</code>"],a:0,tipp:"Lies die Selektoren von außen nach innen.",e:"Verschachteln ergibt einen Nachfahren-Selektor: <code>nav ul</code>."},
 {g:"Verschachteln",t:"Selektoren verschachteln",d:1,typ:"luecke",q:"Trage den Selektor ein, damit daraus nav a wird.",code:"nav {\n  ▁▁▁ {\n    display: block;\n  }\n}",loesung:["a"],tipp:"Es ist nur ein einziger Buchstabe.",e:"Was du innen hinschreibst, hängt der Übersetzer hinten an: <code>nav a</code>."},
@@ -651,6 +661,11 @@ const QUESTIONS = [
 {g:"Verschachteln",t:"Eigenschaften verschachteln",d:1,typ:"luecke",q:"Trage den hinteren Teil ein, damit text-transform entsteht.",code:"text: {\n  align: center;\n  ▁▁▁: lowercase;\n}",loesung:["transform"],tipp:"Der Teil, der in CSS hinter dem Bindestrich steht.",e:"Innen schreibst du nur den hinteren Teil. Daraus wird <code>text-transform: lowercase;</code>."},
 {g:"Verschachteln",t:"Eigenschaften verschachteln",d:2,typ:"luecke",q:"Trage die Vorsilbe ein, damit font-family und font-weight entstehen.",code:"▁▁▁: {\n  family: Helvetica;\n  weight: bold;\n}",loesung:["font"],tipp:"Vier Buchstaben, sie steht in beiden Zielnamen vorne.",e:"Die Vorsilbe steht vor dem Doppelpunkt und der geschweiften Klammer."},
 {g:"Verschachteln",t:"Eigenschaften verschachteln",d:3,q:"Was entsteht aus dieser Schreibweise?",code:"font: 18px Helvetica {\n  weight: bold;\n}",o:["<code>font: 18px Helvetica;</code> und <code>font-weight: bold;</code>", "Nur <code>font-weight: bold;</code>", "Nur <code>font: 18px Helvetica;</code>", "Ein Fehler beim Übersetzen"],a:0,tipp:"Beide Teile der Zeile werden benutzt.",e:"Du darfst der Vorsilbe einen eigenen Wert geben und zusätzlich einzelne Unter-Eigenschaften setzen."},
+/* ---------- Selektoren lesen ---------- */
+{g:"Verschachteln",t:"Selektoren lesen",d:1,q:"Welcher CSS-Selektor entsteht aus diesen zwei Ebenen?",code:".karte {\n  .bild {\n    width: 100%;\n  }\n}",o:["<code>.karte .bild</code>", "<code>.karte.bild</code>", "<code>.bild .karte</code>", "<code>.karte, .bild</code>"],a:0,tipp:"Außen steht vorne, innen steht hinten.",e:"Daraus wird <code>.karte .bild</code> – ein <code>.bild</code> irgendwo innerhalb einer <code>.karte</code>."},
+{g:"Verschachteln",t:"Selektoren lesen",d:1,typ:"luecke",q:"Trage den Selektor ein, damit daraus .liste li wird.",code:".liste {\n  ▁▁▁ {\n    margin-bottom: 8px;\n  }\n}",loesung:["li"],tipp:"Zwei Buchstaben, ein HTML-Element aus einer Aufzählung.",e:"Innen schreibst du nur das Element. Den äußeren Namen hängt der Übersetzer davor."},
+{g:"Verschachteln",t:"Selektoren lesen",d:2,q:"Welcher CSS-Selektor entsteht hier?",code:".box {\n  &.aktiv {\n    border-color: green;\n  }\n}",o:["<code>.box.aktiv</code>", "<code>.box .aktiv</code>", "<code>.aktiv .box</code>", "<code>.box, .aktiv</code>"],a:0,tipp:"Zwischen den beiden Namen steht kein Leerzeichen.",e:"<code>&amp;.aktiv</code> ergibt <code>.box.aktiv</code> – ein Element, das beide Klassen gleichzeitig trägt."},
+{g:"Verschachteln",t:"Selektoren lesen",d:3,q:"Welcher CSS-Selektor gehört zu color: red?",code:".menu {\n  a {\n    color: #333;\n    &:hover {\n      color: red;\n    }\n  }\n}",o:["<code>.menu a:hover</code>", "<code>.menu:hover a</code>", "<code>.menu a :hover</code>", "<code>a:hover</code>"],a:0,tipp:"Das Zeichen steht für alles, was außen schon aufgebaut wurde.",e:"<code>&amp;</code> steht hier für <code>.menu a</code>. Daraus wird <code>.menu a:hover</code>."},
 /* ---------- Partials ---------- */
 {g:"Dateien aufteilen",t:"Partials",d:1,typ:"luecke",q:"Trage das Zeichen ein, mit dem der Dateiname eines Partials beginnt.",code:"▁▁▁farben.scss",loesung:["_"],tipp:"Ein waagerechter Strich ganz unten auf der Grundlinie.",e:"Der Unterstrich sagt dem Übersetzer: Aus dieser Datei soll keine eigene CSS-Datei entstehen."},
 {g:"Dateien aufteilen",t:"Partials",d:1,q:"Woran erkennt der Übersetzer, dass aus einer Datei keine eigene CSS-Datei werden soll?",o:["Am Unterstrich vor dem Dateinamen", "An der Endung <code>.part.scss</code>", "Am Ordner, in dem sie liegt", "An einem Kommentar in der ersten Zeile"],a:0,tipp:"Es ist ein einzelnes Zeichen im Dateinamen.",e:"Dateien wie <code>_farben.scss</code> heißen Partials. Sie werden nur in andere Dateien geladen."},
@@ -666,6 +681,11 @@ const QUESTIONS = [
 {g:"Dateien aufteilen",t:"@import",d:1,q:"Welche Endung musst du hinter den Dateinamen schreiben?",code:"@import \"farben\";",o:["Gar keine", "<code>.scss</code>", "<code>.css</code>", "<code>.style</code>"],a:0,tipp:"Der Übersetzer ergänzt sie von allein.",e:"Die Endung lässt du weg. <code>@import \"farben\"</code> lädt die Datei <code>_farben.scss</code>."},
 {g:"Dateien aufteilen",t:"@import",d:2,q:"Was kann @use, was @import nicht kann?",o:["Einen Namensraum je Datei anlegen", "Mehrere Dateien auf einmal laden", "Auch CSS-Dateien laden", "Dateien erst bei Bedarf laden"],a:0,tipp:"Bei einem der beiden schreibst du den Dateinamen vor die Variable.",e:"Mit <code>@use</code> sprichst du Variablen über <code>datei.$name</code> an. Mit <code>@import</code> liegen alle Namen gemeinsam herum."},
 {g:"Dateien aufteilen",t:"@import",d:3,q:"Wie viele Dateien lädt der Browser bei diesen drei Zeilen nach?",code:"@import \"variablen\";\n@import \"basis\";\n@import \"buttons\";",o:["Keine, der Inhalt steht fertig im CSS", "Drei", "Eine", "Nur die, die gebraucht werden"],a:0,tipp:"Alles davon passiert vor dem Browser.",e:"Der Übersetzer schreibt den Inhalt der Dateien direkt in die fertige CSS-Datei. Der Browser lädt nur diese eine Datei."},
+/* ---------- Welche Datei wird geladen? ---------- */
+{g:"Dateien aufteilen",t:"Welche Datei wird geladen?",d:1,q:"Welche Datei wird hier geladen?",code:"@use \"basis/farben\";",o:["<code>basis/_farben.scss</code>", "<code>_basis/farben.scss</code>", "<code>basis/farben.css</code>", "<code>_basis_farben.scss</code>"],a:0,tipp:"Der Unterstrich steht direkt vor dem Dateinamen, nicht vor dem Ordner.",e:"Der Ordner bleibt stehen, der Unterstrich gehört zum Dateinamen: <code>basis/_farben.scss</code>."},
+{g:"Dateien aufteilen",t:"Welche Datei wird geladen?",d:1,typ:"luecke",q:"Trage ein, wie du die Datei _typografie.scss hier schreibst.",code:"@use \"▁▁▁\";",loesung:["typografie"],tipp:"Zwei Dinge aus dem Dateinamen lässt du weg.",e:"Ohne Unterstrich und ohne Endung – also <code>@use \"typografie\";</code>"},
+{g:"Dateien aufteilen",t:"Welche Datei wird geladen?",d:2,q:"Was stimmt an dieser Reihenfolge nicht?",code:".btn { color: red; }\n\n@use \"farben\";",o:["@use muss vor allen Regeln stehen", "@use muss ganz unten stehen", "@use braucht keine Anführungszeichen", "Nichts, das ist richtig so"],a:0,tipp:"Geladen wird, bevor etwas benutzt werden kann.",e:"<code>@use</code> gehört an den Anfang der Datei, vor jede Regel."},
+{g:"Dateien aufteilen",t:"Welche Datei wird geladen?",d:3,q:"Was musst du in der letzten Zeile ändern, damit es funktioniert?",code:"// _farben.scss\n$blau: #4169E1;\n\n// style.scss\n@use \"farben\";\n\n.btn { color: $blau; }",o:["<code>farben.$blau</code> schreiben", "<code>$farben.blau</code> schreiben", "<code>@farben $blau</code> schreiben", "Nichts, es funktioniert so"],a:0,tipp:"Schau dir an, wo die vier Vorschläge den Punkt setzen.",e:"Mit <code>@use</code> erreichst du Variablen nur über den Namensraum der Datei."},
 /* ---------- Mixin anlegen ---------- */
 {g:"Mixins",t:"Mixin anlegen",d:1,typ:"luecke",q:"Trage die Regel ein, mit der du einen wiederverwendbaren Baustein anlegst.",code:"▁▁▁ hinweis {\n  color: red;\n  font-weight: bold;\n}",loesung:["@mixin"],tipp:"Ein At-Zeichen und ein Wort mit fünf Buchstaben.",e:"<code>@mixin</code> legt einen Block von Eigenschaften unter einem Namen ab."},
 {g:"Mixins",t:"Mixin anlegen",d:1,q:"Was passiert mit diesem Block, wenn du ihn nirgends einsetzt?",code:"@mixin hinweis {\n  color: red;\n  font-weight: bold;\n}",o:["Er landet gar nicht im CSS", "Er landet als <code>.hinweis</code> im CSS", "Er landet als <code>@mixin hinweis</code> im CSS", "Der Übersetzer meldet einen Fehler"],a:0,tipp:"Ein Baustein allein ergibt noch keine Regel.",e:"Ein Mixin erzeugt erst CSS, wenn du es irgendwo einsetzt."},
@@ -696,6 +716,11 @@ const QUESTIONS = [
 {g:"Vererben",t:"Platzhalter %",d:1,q:"Was steht im CSS, wenn dieser Platzhalter nirgends benutzt wird?",code:"%box {\n  border: 1px solid #ccc;\n}",o:["Gar nichts", "<code>%box { border: 1px solid #ccc; }</code>", "<code>.box { border: 1px solid #ccc; }</code>", "<code>box { border: 1px solid #ccc; }</code>"],a:0,tipp:"Ein ungenutzter Platzhalter wird nicht mitgeschrieben.",e:"Platzhalter landen nur dann im CSS, wenn sie auch geerbt werden."},
 {g:"Vererben",t:"Platzhalter %",d:2,typ:"luecke",q:"Trage den Platzhalter ein, von dem .hinweis erben soll.",code:"%box {\n  padding: 10px;\n}\n\n.hinweis {\n  @extend ▁▁▁;\n}",loesung:["%box"],tipp:"Schreibe ihn genauso wie in der ersten Zeile, samt Zeichen davor.",e:"Beim Erben schreibst du den Platzhalter mit seinem <code>%</code>."},
 {g:"Vererben",t:"Platzhalter %",d:3,q:"Wann nimmst du einen Platzhalter statt einer Klasse?",o:["Wenn die Regel nur zum Erben da ist", "Wenn die Regel im HTML benutzt wird", "Wenn die Regel Parameter braucht", "Wenn die Regel in einer anderen Datei steht"],a:0,tipp:"Der Unterschied zeigt sich bei einer Regel, die niemand erbt.",e:"Ein Platzhalter erzeugt kein überflüssiges CSS. Eine Klasse steht auch dann im CSS, wenn sie niemand benutzt."},
+/* ---------- Mixin oder @extend? ---------- */
+{g:"Vererben",t:"Mixin oder @extend?",d:1,q:"Du brauchst denselben Block, aber jedes Mal mit einer anderen Farbe. Was nimmst du?",o:["Ein Mixin mit einem Parameter", "Einen Platzhalter mit @extend", "Eine Variable", "Ein Partial"],a:0,tipp:"Gesucht ist das Einzige, dem du beim Einsetzen einen Wert mitgeben kannst.",e:"Nur ein Mixin nimmt Werte entgegen. <code>@extend</code> übernimmt einen Block immer unverändert."},
+{g:"Vererben",t:"Mixin oder @extend?",d:1,q:"Welche der beiden Zeilen gibt einen Wert mit?",code:".hinweis {\n  @extend %box;\n}\n\n.warnung {\n  @include box(red);\n}",o:["<code>@include box(red);</code>", "<code>@extend %box;</code>", "Beide", "Keine von beiden"],a:0,tipp:"Achte darauf, hinter welchem Namen Klammern stehen.",e:"Werte übergibst du nur an ein Mixin. <code>@extend</code> kennt keine Klammern."},
+{g:"Vererben",t:"Mixin oder @extend?",d:2,q:"Womit wird die CSS-Datei kleiner: mit einem Mixin oder mit @extend?",o:["Mit @extend, weil die Selektoren zusammengefasst werden", "Mit dem Mixin, weil es Parameter hat", "Mit beiden gleich", "Mit keinem von beiden"],a:0,tipp:"Bei einem der beiden wird der Block für jede Regel neu geschrieben.",e:"<code>@extend</code> sammelt die Selektoren vor einem Block. Ein Mixin schreibt den Block jedes Mal neu."},
+{g:"Vererben",t:"Mixin oder @extend?",d:3,q:"Wie oft steht box-shadow danach im CSS?",code:"@mixin schatten {\n  box-shadow: 0 2px 4px #0003;\n}\n\n.karte  { @include schatten; }\n.dialog { @include schatten; }",o:["Zweimal, einmal je Regel", "Einmal, für beide Regeln zusammen", "Dreimal", "Gar nicht"],a:0,tipp:"Ein Mixin fügt seinen Inhalt an jeder Stelle neu ein.",e:"Jedes <code>@include</code> schreibt den Block noch einmal. Mit <code>@extend</code> wäre es nur eine gemeinsame Regel."},
 /* ---------- Grundrechenarten ---------- */
 {g:"Rechnen",t:"Grundrechenarten",d:1,typ:"luecke",q:"Trage das Zeichen für Mal ein, damit 16px herauskommt.",code:"$basis: 8px;\n\n.karte {\n  padding: $basis ▁▁▁ 2;\n}",loesung:["*"],tipp:"Dasselbe Zeichen benutzt auch ein Taschenrechner am Computer.",e:"<code>$basis * 2</code> ergibt <code>16px</code>."},
 {g:"Rechnen",t:"Grundrechenarten",d:1,q:"Welcher Wert steht danach im CSS?",code:"$basis: 10px;\n\n.box {\n  margin: $basis + 5px;\n}",o:["<code>15px</code>", "<code>10px 5px</code>", "<code>$basis + 5px</code>", "<code>105px</code>"],a:0,tipp:"Der Übersetzer rechnet die Zeile schon vorher aus.",e:"SCSS rechnet beim Übersetzen. Im CSS steht nur noch das fertige Ergebnis."},
@@ -706,31 +731,6 @@ const QUESTIONS = [
 {g:"Rechnen",t:"Teilen mit math.div",d:1,typ:"luecke",q:"Trage die Regel ein, die das Rechen-Modul lädt.",code:"▁▁▁ \"sass:math\";\n\n.spalte {\n  width: math.div(300px, 960px) * 100%;\n}",loesung:["@use"],tipp:"Dieselbe Regel, mit der du auch eigene Dateien lädst.",e:"Vor <code>math.div()</code> muss das Modul ganz oben in der Datei geladen werden."},
 {g:"Rechnen",t:"Teilen mit math.div",d:2,q:"Was fehlt, damit diese Zeile funktioniert?",code:".box {\n  width: math.div(600px, 960px);\n}",o:["Die Zeile <code>@use \"sass:math\";</code> am Dateianfang", "Ein Semikolon mehr", "Eine Variable für 960px", "Nichts, die Zeile funktioniert so"],a:0,tipp:"math ist ein Modul und muss erst geladen werden.",e:"Ohne das geladene Modul kennt der Übersetzer <code>math.div</code> nicht."},
 {g:"Rechnen",t:"Teilen mit math.div",d:3,q:"Womit teilst du in SCSS zwei Zahlen?",o:["Mit <code>math.div()</code>", "Mit dem Zeichen <code>/</code>", "Mit dem Zeichen <code>:</code>", "Mit <code>divide()</code>"],a:0,tipp:"Es ist eine Funktion aus einem eingebauten Modul.",e:"Das Zeichen <code>/</code> hat in CSS andere Bedeutungen. Deshalb gibt es fürs Teilen eine eigene Funktion."},
-/* ---------- Prozent und Runden ---------- */
-{g:"Rechnen",t:"Prozent und Runden",d:1,q:"Welcher Wert steht danach im CSS?",code:".box {\n  width: percentage(0.5);\n}",o:["<code>50%</code>", "<code>0.5%</code>", "<code>5%</code>", "<code>500%</code>"],a:0,tipp:"Die Funktion rechnet die Zahl mal hundert.",e:"<code>percentage()</code> macht aus einer Zahl eine Prozentangabe."},
-{g:"Rechnen",t:"Prozent und Runden",d:1,typ:"luecke",q:"Trage den Namen der Funktion ein, die aus 0.25 den Wert 25% macht.",code:".box {\n  width: ▁▁▁(0.25);\n}",loesung:["percentage"],tipp:"Das englische Wort für Prozentsatz.",e:"<code>percentage(0.25)</code> ergibt <code>25%</code>."},
-{g:"Rechnen",t:"Prozent und Runden",d:2,q:"Welche Funktion macht aus 15.80 die Zahl 16 und aus 15.20 die Zahl 15?",o:["<code>round()</code>", "<code>floor()</code>", "<code>abs()</code>", "<code>percentage()</code>"],a:0,tipp:"Sie rundet zur nächsten ganzen Zahl, mal nach oben, mal nach unten.",e:"<code>round()</code> rundet kaufmännisch auf die nächste ganze Zahl."},
-{g:"Rechnen",t:"Prozent und Runden",d:3,q:"Welche Funktion macht aus 15.20 immer die Zahl 16?",o:["<code>ceil()</code>", "<code>round()</code>", "<code>floor()</code>", "<code>abs()</code>"],a:0,tipp:"Sie rundet immer nach oben, egal wie klein die Nachkommastelle ist.",e:"<code>ceil()</code> rundet immer auf, <code>floor()</code> rundet immer ab."},
-/* ---------- Zahlen-Funktionen ---------- */
-{g:"Eingebaute Funktionen",t:"Zahlen-Funktionen",d:1,q:"Was ergibt <code>abs(-15)</code>?",o:["<code>15</code>", "<code>-15</code>", "<code>0</code>", "<code>1.5</code>"],a:0,tipp:"Das Minus fällt dabei weg.",e:"<code>abs()</code> gibt den Betrag zurück, also die Zahl ohne Vorzeichen."},
-{g:"Eingebaute Funktionen",t:"Zahlen-Funktionen",d:1,q:"Was ergibt <code>floor(15.80)</code>?",o:["<code>15</code>", "<code>16</code>", "<code>15.8</code>", "<code>0.8</code>"],a:0,tipp:"Diese Funktion rundet immer nach unten.",e:"<code>floor()</code> geht zur nächstkleineren ganzen Zahl."},
-{g:"Eingebaute Funktionen",t:"Zahlen-Funktionen",d:2,typ:"luecke",q:"Trage den Namen der Funktion ein, die von drei Zahlen die größte zurückgibt.",code:".box {\n  z-index: ▁▁▁(5, 7, 9);\n}",loesung:["max"],tipp:"Drei Buchstaben, das Gegenstück heißt min.",e:"<code>max(5, 7, 9)</code> ergibt <code>9</code>. Das Gegenstück heißt <code>min()</code>."},
-{g:"Eingebaute Funktionen",t:"Zahlen-Funktionen",d:3,q:"Was ergibt <code>min(5, 7, 9, 0, -3)</code>?",o:["<code>-3</code>", "<code>0</code>", "<code>5</code>", "<code>9</code>"],a:0,tipp:"Auch die negative Zahl zählt mit.",e:"<code>min()</code> gibt die kleinste der Zahlen zurück."},
-/* ---------- Text-Funktionen ---------- */
-{g:"Eingebaute Funktionen",t:"Text-Funktionen",d:1,q:"Was ergibt <code>to-upper-case(\"hallo\")</code>?",o:["<code>\"HALLO\"</code>", "<code>\"hallo\"</code>", "<code>\"Hallo\"</code>", "<code>\"ollah\"</code>"],a:0,tipp:"Alle Buchstaben werden gleich behandelt.",e:"<code>to-upper-case()</code> macht aus allen Buchstaben Großbuchstaben."},
-{g:"Eingebaute Funktionen",t:"Text-Funktionen",d:1,typ:"luecke",q:"Trage den Namen der Funktion ein, die aus HALLO den Text hallo macht.",code:"$name: ▁▁▁(\"HALLO\");",loesung:["to-lower-case"],tipp:"Der Name sagt auf Englisch, in welche Richtung es geht.",e:"<code>to-lower-case()</code> macht aus allen Buchstaben Kleinbuchstaben."},
-{g:"Eingebaute Funktionen",t:"Text-Funktionen",d:2,q:"Was ergibt <code>str-length(\"Hello world!\")</code>?",o:["<code>12</code>", "<code>11</code>", "<code>2</code>", "<code>10</code>"],a:0,tipp:"Leerzeichen und Satzzeichen zählen mit.",e:"<code>str-length()</code> zählt alle Zeichen eines Textes."},
-{g:"Eingebaute Funktionen",t:"Text-Funktionen",d:3,q:"Was ergibt <code>quote(Hallo)</code>?",o:["<code>\"Hallo\"</code>", "<code>Hallo</code>", "<code>Hallo Hallo</code>", "<code>5</code>"],a:0,tipp:"Die Funktion fügt etwas hinzu, was vorher gefehlt hat.",e:"<code>quote()</code> setzt Anführungszeichen um einen Text. <code>unquote()</code> nimmt sie wieder weg."},
-/* ---------- Listen-Funktionen ---------- */
-{g:"Eingebaute Funktionen",t:"Listen-Funktionen",d:1,q:"Was ergibt <code>length(a b c)</code>?",o:["<code>3</code>", "<code>1</code>", "<code>a</code>", "<code>c</code>"],a:0,tipp:"Die Funktion zählt die Einträge.",e:"<code>length()</code> gibt die Anzahl der Einträge einer Liste zurück."},
-{g:"Eingebaute Funktionen",t:"Listen-Funktionen",d:1,q:"Was ergibt <code>nth(a b c, 3)</code>?",o:["<code>c</code>", "<code>a</code>", "<code>b</code>", "<code>3</code>"],a:0,tipp:"Gezählt wird ab 1, nicht ab 0.",e:"<code>nth()</code> holt den Eintrag an der angegebenen Stelle."},
-{g:"Eingebaute Funktionen",t:"Listen-Funktionen",d:2,typ:"luecke",q:"Trage den Namen der Funktion ein, die d hinten an die Liste anhängt.",code:"$liste: ▁▁▁(a b c, d);",loesung:["append"],tipp:"Ein englisches Wort mit sechs Buchstaben für anhängen.",e:"<code>append(a b c, d)</code> ergibt <code>a b c d</code>."},
-{g:"Eingebaute Funktionen",t:"Listen-Funktionen",d:3,q:"Was ergibt <code>index(a b c, b)</code>?",o:["<code>2</code>", "<code>1</code>", "<code>b</code>", "<code>3</code>"],a:0,tipp:"Gesucht ist die Stelle, nicht der Wert.",e:"<code>index()</code> gibt zurück, an welcher Stelle ein Wert in der Liste steht."},
-/* ---------- Farb-Funktionen ---------- */
-{g:"Eingebaute Funktionen",t:"Farb-Funktionen",d:1,q:"Was macht lighten mit der Farbe?",code:".btn {\n  background: lighten(#336699, 20%);\n}",o:["Es macht sie heller", "Es macht sie dunkler", "Es macht sie durchsichtig", "Es macht sie grau"],a:0,tipp:"Der Name sagt es auf Englisch.",e:"<code>lighten()</code> erhöht die Helligkeit einer Farbe um den angegebenen Prozentsatz."},
-{g:"Eingebaute Funktionen",t:"Farb-Funktionen",d:1,typ:"luecke",q:"Trage den Namen der Funktion ein, die eine Farbe dunkler macht.",code:".btn:hover {\n  background: ▁▁▁(#336699, 10%);\n}",loesung:["darken"],tipp:"Das Gegenstück zu lighten.",e:"<code>darken()</code> senkt die Helligkeit einer Farbe."},
-{g:"Eingebaute Funktionen",t:"Farb-Funktionen",d:2,q:"Welche Funktion macht eine Farbe durchsichtig?",o:["<code>rgba()</code>", "<code>lighten()</code>", "<code>grayscale()</code>", "<code>complement()</code>"],a:0,tipp:"Ihr Name hat einen Buchstaben mehr als die für reine Farbwerte.",e:"<code>rgba(#7fffd4, 30%)</code> ergibt dieselbe Farbe mit 30 Prozent Deckkraft."},
-{g:"Eingebaute Funktionen",t:"Farb-Funktionen",d:3,q:"Was macht <code>mix(red, blue, 50%)</code>?",o:["Es mischt beide Farben zu gleichen Teilen", "Es nimmt nur rot", "Es nimmt nur blau", "Es macht rot halb durchsichtig"],a:0,tipp:"Die Prozentzahl sagt, wie viel von der ersten Farbe genommen wird.",e:"<code>mix()</code> mischt zwei Farben. Bei 50% steckt von beiden gleich viel drin."},
 ];
 
 /* =========================================================
@@ -750,6 +750,10 @@ const LERNSTOFF = {
   "doc": "https://sass-lang.com/documentation/syntax/comments/",
   "yt": "SCSS Kommentare"
  },
+ "Wann nimmst du was?": {
+  "doc": "https://sass-lang.com/guide/",
+  "yt": "SCSS Variablen Verschachtelung Mixins Überblick"
+ },
  "Variablen anlegen": {
   "doc": "https://sass-lang.com/documentation/variables/",
   "yt": "SCSS Variablen anlegen"
@@ -761,6 +765,10 @@ const LERNSTOFF = {
  "Gültigkeit von Variablen": {
   "doc": "https://sass-lang.com/documentation/variables/#scope",
   "yt": "SCSS Variablen global Gueltigkeit"
+ },
+ "Eine Farbe zentral ändern": {
+  "doc": "https://www.w3schools.com/sass/sass_variables.php",
+  "yt": "SCSS Farben als Variablen"
  },
  "Selektoren verschachteln": {
   "doc": "https://sass-lang.com/documentation/style-rules/#nesting",
@@ -774,6 +782,10 @@ const LERNSTOFF = {
   "doc": "https://www.w3schools.com/sass/sass_nesting.php",
   "yt": "SCSS Eigenschaften verschachteln"
  },
+ "Selektoren lesen": {
+  "doc": "https://sass-lang.com/documentation/style-rules/#nesting",
+  "yt": "SCSS Verschachtelung Selektoren lesen"
+ },
  "Partials": {
   "doc": "https://sass-lang.com/guide/#partials",
   "yt": "SCSS Partials Dateien aufteilen"
@@ -785,6 +797,10 @@ const LERNSTOFF = {
  "@import": {
   "doc": "https://www.w3schools.com/sass/sass_import.php",
   "yt": "SCSS import Dateien laden"
+ },
+ "Welche Datei wird geladen?": {
+  "doc": "https://sass-lang.com/documentation/at-rules/use/",
+  "yt": "SCSS use Dateien einbinden"
  },
  "Mixin anlegen": {
   "doc": "https://sass-lang.com/documentation/at-rules/mixin/",
@@ -810,6 +826,10 @@ const LERNSTOFF = {
   "doc": "https://sass-lang.com/documentation/style-rules/placeholder-selectors/",
   "yt": "SCSS Platzhalter Selektor"
  },
+ "Mixin oder @extend?": {
+  "doc": "https://sass-lang.com/documentation/at-rules/extend/",
+  "yt": "SCSS Mixin oder extend Unterschied"
+ },
  "Grundrechenarten": {
   "doc": "https://sass-lang.com/documentation/operators/numeric/",
   "yt": "SCSS rechnen Operatoren"
@@ -817,26 +837,6 @@ const LERNSTOFF = {
  "Teilen mit math.div": {
   "doc": "https://sass-lang.com/documentation/modules/math/#div",
   "yt": "SCSS math div teilen"
- },
- "Prozent und Runden": {
-  "doc": "https://www.w3schools.com/sass/sass_functions_numeric.php",
-  "yt": "SCSS percentage round"
- },
- "Zahlen-Funktionen": {
-  "doc": "https://www.w3schools.com/sass/sass_functions_numeric.php",
-  "yt": "SCSS Zahlen Funktionen"
- },
- "Text-Funktionen": {
-  "doc": "https://www.w3schools.com/sass/sass_functions_string.php",
-  "yt": "SCSS Text Funktionen"
- },
- "Listen-Funktionen": {
-  "doc": "https://www.w3schools.com/sass/sass_functions_list.php",
-  "yt": "SCSS Listen Funktionen"
- },
- "Farb-Funktionen": {
-  "doc": "https://www.w3schools.com/sass/sass_functions_color.php",
-  "yt": "SCSS Farb Funktionen"
  }
 };
 const KURSE = [
